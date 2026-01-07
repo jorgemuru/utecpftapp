@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    tools:context=".ui.justificaciones.AltaJustificacionFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txt_Titulo_Alta_Justificacion"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginLeft="60dp"
+            android:gravity="top"
+            android:text="Alta de Justificacion"
+            android:textSize="35dp" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/txt_IT_Alta_Justif_Detalle"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="3dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginRight="3dp"
+            android:hint="Detalle:"
+            app:endIconMode="clear_text"
+            app:layout_constraintTop_toBottomOf="@+id/txt_Titulo_Alta_Justificacion">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/txt_IE_Alta_Justif_Detalle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/txt_IT_Alta_Justif_Spinner_Evento"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginLeft="3dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginRight="3dp"
+            android:hint="Seleccione el Evento:"
+            app:layout_constraintTop_toBottomOf="@+id/txt_IT_Fecha">
+
+            <Spinner
+                android:id="@+id/spinnerAltaJustifEventos"
+                style="@style/Widget.AppCompat.Spinner.DropDown"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:hint="Seleccione el Evento:"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                app:endIconMode="dropdown_menu" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <Button
+            android:id="@+id/btn_subir_certificado"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginLeft="3dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginRight="3dp"
+            android:backgroundTint="@color/white"
+            android:text="subir certificado"
+            android:textAllCaps="false"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            app:layout_constraintTop_toBottomOf="@+id/btn_alta_reclamo" />
+
+        <TextView
+            android:id="@+id/txt_msj_alta_justif"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginLeft="3dp"
+            android:layout_marginTop="3dp"
+            android:text=""
+            android:textColor="@color/rojo"
+            android:textSize="15dp"
+            app:layout_constraintTop_toBottomOf="@+id/btn_subir_certificado" />
+
+        <Button
+            android:id="@+id/btn_justificacion_alta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginLeft="3dp"
+            android:layout_marginTop="30dp"
+            android:layout_marginRight="3dp"
+            android:backgroundTint="@color/black"
+            android:text="guardar"
+            android:textSize="20sp"
+            app:layout_constraintTop_toBottomOf="@+id/txt_IT_Spinner" />
+
+        <Button
+            android:id="@+id/btn_justificacion_cancelar"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginLeft="3dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginRight="3dp"
+            android:backgroundTint="@color/white"
+            android:text="cancelar"
+            android:textAllCaps="false"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            app:layout_constraintTop_toBottomOf="@+id/btn_alta_reclamo" />
+
+    </LinearLayout>
+
+</FrameLayout>

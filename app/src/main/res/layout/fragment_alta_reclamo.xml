@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    tools:context=".ui.reclamos.AltaReclamoFragment">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/txt_Titulo_Alta_Reclamo"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginLeft="60dp"
+            android:gravity="top"
+            android:text="Alta de Reclamo"
+            android:textSize="40dp" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/txt_IT_Titulo"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="3dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginRight="3dp"
+            android:hint="Titulo:"
+            app:endIconMode="clear_text"
+            app:layout_constraintTop_toBottomOf="@+id/txt_Titulo_Alta_Reclamo">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/txt_IE_Titulo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/txt_IT_Descripcion"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="3dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginRight="3dp"
+            android:hint="Descripcion:"
+            app:endIconMode="clear_text"
+            app:layout_constraintTop_toBottomOf="@+id/txt_IT_Titulo">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/txt_IE_Descripcion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="text" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/txt_IT_Tipo_Reclamo"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginLeft="3dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginRight="3dp"
+            android:hint="Tipo de Reclamo:"
+            app:layout_constraintTop_toBottomOf="@+id/txt_IT_Descripcion">
+
+            <Spinner
+                android:id="@+id/spinner_Tipo_Reclamo"
+                style="@style/Widget.AppCompat.Spinner.DropDown"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:hint="Tipo de Reclamo:"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                app:endIconMode="dropdown_menu" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+<!--        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/txt_IT_Fecha"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="3dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginRight="3dp"
+            android:hint="Fecha del evento"
+            app:endIconMode="clear_text"
+            app:layout_constraintTop_toBottomOf="@+id/txt_IT_Tipo_Reclamo">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/txt_IE_Fecha"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:cursorVisible="false"
+                android:drawableEnd="@drawable/ic_calendario"
+                android:drawableRight="@drawable/ic_calendario"
+                android:drawablePadding="8dp"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
+                android:hint="Fecha del evento:"
+                android:inputType="none"
+                android:onClick="mostrarDatePicker" />
+        </com.google.android.material.textfield.TextInputLayout>-->
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/txt_IT_Spinner"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginLeft="3dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginRight="3dp"
+            android:hint="Seleccione el Evento:"
+            app:layout_constraintTop_toBottomOf="@+id/txt_IT_Fecha">
+
+            <Spinner
+                android:id="@+id/spinnerEventos"
+                style="@style/Widget.AppCompat.Spinner.DropDown"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:hint="Seleccione el Evento:"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                app:endIconMode="dropdown_menu" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <Button
+            android:id="@+id/btn_alta_reclamo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginLeft="3dp"
+            android:layout_marginTop="30dp"
+            android:layout_marginRight="3dp"
+            android:backgroundTint="@color/black"
+            android:text="guardar"
+            android:textSize="20sp"
+            app:layout_constraintTop_toBottomOf="@+id/txt_IT_Spinner" />
+
+        <Button
+            android:id="@+id/btn_cancelar"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginLeft="3dp"
+            android:layout_marginTop="3dp"
+            android:layout_marginRight="3dp"
+            android:backgroundTint="@color/white"
+            android:text="cancelar"
+            android:textAllCaps="false"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            app:layout_constraintTop_toBottomOf="@+id/btn_alta_reclamo" />
+
+        <TextView
+            android:id="@+id/txtDebug"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="3dp"
+            android:layout_marginTop="3dp"
+            android:text=""
+            android:textColor="@color/rojo"
+            android:textSize="15dp"
+            app:layout_constraintTop_toBottomOf="@+id/btn_cancelar" />
+    </LinearLayout>
+
+</FrameLayout>
